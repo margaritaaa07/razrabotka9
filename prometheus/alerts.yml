@@ -1,0 +1,11 @@
+groups:
+  - name: service_alerts
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Сервис недоступен"
+          description: "Prometheus не может опросить цель {{ $labels.instance }} более 30 секунд."
